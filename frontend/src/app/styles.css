@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 228 15% 12%;
+  --border: 210 14% 95%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #ffffff;
+  color: #191b22;
+  font-family: Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+@keyframes autonexus-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(180%) skewX(-18deg);
+  }
+}
+
+@keyframes autonexus-scan {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes autonexus-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes autonexus-status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.34);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(52, 168, 83, 0);
+  }
+}
+
+.premium-button {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.premium-button::after {
+  content: "";
+  position: absolute;
+  inset: -35% auto -35% -45%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: autonexus-sheen 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-scanline {
+  background-image:
+    linear-gradient(rgba(66, 133, 244, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(66, 133, 244, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: autonexus-scan 22s linear infinite;
+}
+
+.float-panel {
+  animation: autonexus-float 6s ease-in-out infinite;
+}
+
+.status-dot {
+  animation: autonexus-status-pulse 2.4s ease-in-out infinite;
+}
+
+tbody tr {
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(66, 133, 244, 0.045);
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
